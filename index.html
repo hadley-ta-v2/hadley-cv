@@ -247,6 +247,7 @@ section{padding:90px 0;}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
 .about-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;line-height:1.65;color:var(--ink-mid);}
 .about-text em{color:var(--gold);font-style:italic;}
+.about-text p+p{margin-top:22px;}
 .about-pillars{display:grid;gap:20px;}
 .pillar{padding:24px;border:1px solid var(--border);border-radius:12px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s;}
 .pillar:hover{border-color:var(--gold);transform:translateX(4px);}
@@ -460,6 +461,60 @@ footer{background:#040a12;padding:28px 0;}
 }
 .story-result-text span{font-size:12px;color:var(--ink-light);line-height:1.6;}
 
+/* story: sub-heads, client chips, project mini-cards, tech tags */
+.story-subhead{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);display:block;
+  margin:0 0 16px;padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.story-clients{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px;}
+.story-clients span{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.06em;
+  color:var(--ink-mid);
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.55);
+  border-radius:20px;padding:6px 12px;
+}
+.story-clients span.is-gold{
+  border-color:var(--border-gold);
+  color:var(--gold);
+  background:var(--gold-pale);
+}
+.story-projects{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;margin-bottom:32px;
+}
+.story-project{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 20px;
+  background:rgba(255,255,255,.55);
+  transition:border-color .35s ease,transform .35s ease;
+}
+.story-project:hover{border-color:var(--border-gold);transform:translateY(-3px);}
+.story-project-cloud{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);display:block;margin-bottom:8px;
+}
+.story-project h4{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;
+  color:var(--ink);line-height:1.4;margin-bottom:8px;
+}
+.story-project p{font-size:11px;line-height:1.7;color:var(--ink-light);margin-bottom:10px;}
+.story-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.story-tags span{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;letter-spacing:.04em;
+  color:var(--ink-light);
+  background:var(--paper-warm);
+  border-radius:4px;padding:3px 7px;
+}
+@media(max-width:720px){.story-projects{grid-template-columns:1fr;}}
+
 /* update nav to include story */
 @media(max-width:960px){
   .story-wrap{grid-template-columns:1fr;}
@@ -555,17 +610,21 @@ footer{background:#040a12;padding:28px 0;}
   <div class="container">
     <div class="section-header reveal">
       <span class="section-num">01 — About</span>
-      <h2 class="section-title">Infrastructure &amp; Oracle<br>specialist, cloud architect.</h2>
+      <h2 class="section-title">Infrastructure &amp; Oracle specialist,<br>cloud and platform architect.</h2>
       <div class="section-rule"></div>
     </div>
     <div class="about-grid">
       <div class="about-text reveal reveal-delay-1">
-        Started with Oracle DBA training, progressed into Oracle Apps DBA roles, then expanded into <em>infrastructure engineering</em>, DevOps automation, <em>hybrid cloud architecture</em> and AI-enabled enterprise systems. Delivered across UAE, Nigeria, Oman and East Africa for public sector and enterprise organisations.
+        <p>Started with Oracle DBA training, progressed into Oracle Apps DBA roles, then expanded into <em>infrastructure engineering</em>, DevOps automation, <em>hybrid cloud architecture</em> and AI-enabled enterprise systems.</p>
+        <p>Delivered across <em>UAE, Nigeria, Oman and East Africa</em> for public sector and enterprise organisations — from single-database engagements to estates of 900+ Linux servers, run in parallel across more than ten managed services customers.</p>
+        <p>Today the work spans <em>cloud migration, container platforms and enterprise AI</em>, alongside the solution side: architecture assessment, presales and RFP support, and building the teams that deliver it.</p>
       </div>
       <div class="about-pillars reveal reveal-delay-2">
         <div class="pillar" data-n="1"><h3>Architecture</h3><p>Designing secure, scalable and resilient platforms across on-premises, OCI, Azure and AWS with HA and DR at the core.</p></div>
         <div class="pillar" data-n="2"><h3>Operations</h3><p>Leading 24×7 NOC operations, enterprise monitoring, incident response and platform reliability at scale.</p></div>
         <div class="pillar" data-n="3"><h3>Automation</h3><p>Automating Oracle, Linux, patching, deployments and operational workflows using Ansible, Jenkins and IaC.</p></div>
+        <div class="pillar" data-n="4"><h3>Platforms &amp; AI</h3><p>Building Kubernetes and OpenShift platforms, S3-compatible storage and AI agents that turn operational work into automated workflows.</p></div>
+        <div class="pillar" data-n="5"><h3>Solutioning</h3><p>Translating requirements into architecture — presales, RFP and bid support, technical assessment and hiring the engineers who deliver.</p></div>
       </div>
     </div>
   </div>
@@ -577,15 +636,18 @@ footer{background:#040a12;padding:28px 0;}
       <span class="section-num" style="color:var(--gold)">02 — Skills</span>
       <h2 class="section-title" style="color:#fff">A full-stack enterprise<br>technology capability.</h2>
       <div class="section-rule"></div>
-      <p class="section-lead">Database · middleware · cloud · containers · DevOps · observability · security.</p>
+      <p class="section-lead">Database · middleware · cloud · containers · DevOps · observability · security · AI · solution delivery.</p>
     </div>
     <div class="skills-grid reveal reveal-delay-1">
       <div class="skill-block"><div class="skill-icon">🗄</div><h3>Database &amp; Middleware</h3><p>Oracle 11g–23ai, RAC, Data Guard, GoldenGate, Multitenant, OEM, EBS R12.x, WebLogic, APEX, AVDF, Exadata, MiniCluster.</p></div>
-      <div class="skill-block"><div class="skill-icon">☁️</div><h3>Cloud &amp; Hybrid</h3><p>OCI, Microsoft Azure, AWS, DBCS, cloud migration, hybrid cloud design, multi-cloud architecture, AI/LLM platform integration.</p></div>
+      <div class="skill-block"><div class="skill-icon">☁️</div><h3>Cloud &amp; Hybrid</h3><p>OCI, Azure, AWS, DBCS, ExaCC, Azure Arc, Site Recovery, ExpressRoute, VPC/VNet design, cloud migration, hybrid and multi-cloud architecture.</p></div>
       <div class="skill-block"><div class="skill-icon">🖥</div><h3>Infrastructure &amp; Systems</h3><p>RHEL/OEL 6–9, Satellite, VMware, KVM, Nutanix, GFS2, SAN/NAS, HA, DR, performance tuning and capacity planning.</p></div>
-      <div class="skill-block"><div class="skill-icon">⚙️</div><h3>DevOps &amp; Automation</h3><p>Ansible, Terraform, Jenkins, Puppet, Shell, Python, CI/CD pipelines, Git, IaC and LLM-powered operational automation.</p></div>
+      <div class="skill-block"><div class="skill-icon">⚙️</div><h3>DevOps &amp; Automation</h3><p>Ansible, Terraform, Jenkins, Puppet, Shell, Python, CI/CD pipelines, Git, IaC, patch lifecycle automation and operational tooling.</p></div>
       <div class="skill-block"><div class="skill-icon">🐳</div><h3>Containers &amp; Platforms</h3><p>Docker, Kubernetes, OpenShift, Helm, Podman, Ceph, MinIO, cloud-native storage and containerised AI workloads.</p></div>
       <div class="skill-block"><div class="skill-icon">📡</div><h3>Monitoring &amp; Security</h3><p>Dynatrace, Zabbix, SolarWinds, Prometheus, Grafana, Graylog, QRadar, SSL/TLS, vulnerability assessment, hardening.</p></div>
+      <div class="skill-block"><div class="skill-icon">🐘</div><h3>Open-Source Databases</h3><p>PostgreSQL, MySQL, MariaDB, MongoDB, installation, backup and recovery, replication, migration, tuning and day-to-day administration.</p></div>
+      <div class="skill-block"><div class="skill-icon">🤖</div><h3>AI &amp; Intelligent Automation</h3><p>AI agents, LLM and Azure OpenAI integration, RAG workflows, Agentic AI, AI-assisted CVE remediation, profile screening automation and OpenShift AI platforms.</p></div>
+      <div class="skill-block"><div class="skill-icon">🧭</div><h3>Solution &amp; Delivery Leadership</h3><p>Presales and RFP support, bid and solution design, architecture assessment, technical interviewing, 24&times;7 NOC leadership and multi-customer delivery ownership.</p></div>
     </div>
   </div>
 </section>
@@ -671,9 +733,9 @@ footer{background:#040a12;padding:28px 0;}
   <div class="container">
     <div class="section-header reveal">
       <span class="section-num">05 — Career Story</span>
-      <h2 class="section-title">A defining moment.</h2>
+      <h2 class="section-title">Defining moments.</h2>
       <div class="section-rule"></div>
-      <p class="section-lead">First onsite project · RTA &amp; Dubai Police Integration · April 2016</p>
+      <p class="section-lead">Nine chapters &mdash; from a first onsite GoldenGate delivery in 2016 to AI agents, Kubernetes and enterprise OpenShift platforms in 2026.</p>
     </div>
     <div class="story-wrap">
 
@@ -953,17 +1015,29 @@ footer{background:#040a12;padding:28px 0;}
 
       <!-- LEFT: meta -->
       <div class="story-left reveal reveal-delay-1">
-        <span class="story-kicker">Infrastructure · Cloud · AI Journey</span>
-        <div class="story-date-badge">📅 2020 to till now</div>
+        <span class="story-kicker">Multi-Customer Managed Services &middot; Enterprise Projects</span>
+        <div class="story-date-badge">&#128197; Alpha Data &middot; Beyond a Single Customer</div>
         <div class="story-meta-block">
-          <h4>Coming Soon</h4>
+          <h4>Scope of This Phase</h4>
           <div class="story-stat">
-            <div class="story-stat-num">2020+</div>
-            <div class="story-stat-label">Most interesting journey</div>
+            <div class="story-stat-num">10+</div>
+            <div class="story-stat-label">Enterprise customers supported</div>
           </div>
           <div class="story-stat">
-            <div class="story-stat-num">AI</div>
-            <div class="story-stat-label">Hands-on learning continues</div>
+            <div class="story-stat-num">900+</div>
+            <div class="story-stat-label">Linux servers at largest estate</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">200+</div>
+            <div class="story-stat-label">Consultants technically interviewed</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">6</div>
+            <div class="story-stat-label">Presales bids and RFPs supported</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">5</div>
+            <div class="story-stat-label">Database platforms worked across</div>
           </div>
         </div>
       </div>
@@ -971,25 +1045,256 @@ footer{background:#040a12;padding:28px 0;}
       <!-- RIGHT: narrative -->
       <div class="story-right reveal reveal-delay-2">
         <h3 class="story-title">
-          From Infrastructure and Cloud<br>to the <em>AI Journey</em>
+          From Customer Support to<br><em>Multi-Customer Infrastructure Leadership</em>
         </h3>
 
+        <div class="story-body">
+          <p>Over time, my scope at Alpha Data expanded beyond ADEK and extended into <strong>multiple enterprise customers</strong>, each with different infrastructure environments, technologies, business priorities and support expectations.</p>
+          <p>This phase gave me exposure to a wide range of enterprise platforms &mdash; Oracle, RHEL, VMware, cloud, automation, monitoring and open-source databases. It also strengthened my ability to work across multiple environments in parallel, understand customer-specific challenges and provide practical solutions under pressure.</p>
+          <p>For <strong>FDC</strong>, I worked on complex infrastructure and database environments, including RHEL resilient storage with GFS2 clustering, an 18-node SAS environment, Informatica cluster implementation, Oracle GoldenGate and VMware administration. This project deepened my experience in clustered storage, enterprise applications and integrated infrastructure design.</p>
+          <p>For <strong>Watania Takaful</strong>, I was involved in migrating an Oracle database environment to a Nutanix cluster, where Nutanix had its own RAC-based architecture. I applied the same architectural understanding and logic I had earlier gained from the Oracle MiniCluster migration.</p>
+          <p>I also worked with <strong>ADIA</strong> for around 14 months, which became one of the most valuable learning phases of my career. The environment was highly advanced and operated at a very different scale &mdash; Puppet automation, VRA, Veeam, Oracle RAC, ExaCC, cloud integration and more than 900 RHEL servers. It gave me exposure to large-scale automation, enterprise server management and cloud transformation, including environments where thousands of virtual machines were migrated to Azure.</p>
+        </div>
+
+        <span class="story-subhead">Managed services &amp; project customers</span>
+        <div class="story-clients">
+          <span class="is-gold">ADIA</span>
+          <span class="is-gold">FDC</span>
+          <span class="is-gold">Watania Takaful</span>
+          <span>Masdar</span>
+          <span>Next50</span>
+          <span>LAD</span>
+          <span>Zayed Foundation</span>
+          <span>DGE / SDD</span>
+          <span>SCNS</span>
+          <span>DCT</span>
+        </div>
+
+        <div class="story-body">
+          <p>Alongside customer delivery, my responsibilities expanded into <strong>internal capability building</strong>. I technically interviewed more than 200 consultants across Power BI, Oracle APEX, NOC, RHEL and Oracle DBA roles &mdash; helping identify and hire engineers who later became valuable contributors and pillars within Alpha Data projects.</p>
+          <p>My role also extended into <strong>presales and solution support</strong>, preparing technical inputs for proposals, RFPs and customer requirements.</p>
+        </div>
+
+        <span class="story-subhead">Presales &amp; RFP support</span>
+        <div class="story-clients">
+          <span>ADSSC</span>
+          <span>ADIC</span>
+          <span>ADNOC</span>
+          <span>Hutchison Ports</span>
+          <span>ATDC</span>
+          <span>ATFP</span>
+        </div>
+
+        <div class="story-body">
+          <p>Across these managed services customers I continued supporting Linux, Oracle, cloud and infrastructure layers &mdash; and expanded my database exposure beyond Oracle into <strong>PostgreSQL, MySQL, MariaDB and MongoDB</strong>.</p>
+        </div>
+
         <div class="story-highlight">
-          <span class="story-highlight-label">Please wait for the update</span>
-          <p>From 2020 to till now, this has been one of the most interesting journeys in my career — growing from infrastructure expertise to cloud platforms and now into the AI journey. I am happy to have hands-on exposure across most of these areas, and this story will be updated soon.</p>
+          <span class="story-highlight-label">Key learning</span>
+          <p>These were not dedicated single-customer assignments. Many responsibilities were handled in parallel &mdash; multiple calls, multiple environments and multiple escalations at the same time &mdash; while still ensuring full ownership and delivery. Parallel ownership across multiple customers under high-pressure delivery conditions is a discipline of its own.</p>
+        </div>
+
+        <div class="story-body">
+          <p>This period shaped me into a multi-domain infrastructure professional who could understand the full technology stack, connect issues across layers and help customers find workable solutions even in complex, high-pressure situations.</p>
+        </div>
+
+        <div class="story-note">
+          <span class="story-note-label">Personal Note</span>
+          <p>One of the most meaningful recognitions I received during this phase was the trust from teams and customers who believed that when a difficult project needed a solution, I could help find a way forward.</p>
         </div>
 
         <div class="story-result">
-          <div class="story-result-icon">✨</div>
+          <div class="story-result-icon">&#127760;</div>
           <div class="story-result-text">
-            <strong>Coming soon.</strong>
-            <span>A separate story will be added for the infrastructure, cloud and AI journey.</span>
+            <strong>One customer became many; one technology became a full stack.</strong>
+            <span>Oracle DBA &rarr; ADEK Linux, NOC and VMware &rarr; multi-customer enterprise infrastructure lead, hiring and presales support.</span>
           </div>
         </div>
       </div>
 
     </div>
 
+    <div class="story-wrap" style="margin-top:80px;">
+
+      <!-- LEFT: meta -->
+      <div class="story-left reveal reveal-delay-1">
+        <span class="story-kicker">OCI &middot; Azure &middot; AWS &middot; Hybrid Infrastructure</span>
+        <div class="story-date-badge">&#128197; 2024 onwards</div>
+        <div class="story-meta-block">
+          <h4>Project Stats</h4>
+          <div class="story-stat">
+            <div class="story-stat-num">3</div>
+            <div class="story-stat-label">Cloud platforms &mdash; OCI, Azure, AWS</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">9</div>
+            <div class="story-stat-label">Cloud workstreams delivered</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">19c</div>
+            <div class="story-stat-label">Oracle estate migrated and protected</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">DR</div>
+            <div class="story-stat-label">Designed across all three clouds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: narrative -->
+      <div class="story-right reveal reveal-delay-2">
+        <h3 class="story-title">
+          Expanding into Cloud, Hybrid Infrastructure<br>and <em>Enterprise Modernisation</em>
+        </h3>
+
+        <div class="story-body">
+          <p>From mid-2024 onwards, my journey expanded into cloud and hybrid infrastructure projects. After years of working deeply across Oracle databases, Linux, VMware, monitoring and managed services, <strong>cloud became the next natural step</strong> in my career.</p>
+          <p>This phase gave me cloud and hybrid infrastructure exposure across <strong>Oracle Cloud Infrastructure, Microsoft Azure and AWS</strong> &mdash; mainly around database migration, disaster recovery, hybrid infrastructure, monitoring, security and workload modernisation.</p>
+        </div>
+
+        <span class="story-subhead">Cloud workstreams</span>
+        <div class="story-projects">
+          <div class="story-project">
+            <span class="story-project-cloud">OCI</span>
+            <h4>Oracle Database Migration &amp; Modernisation</h4>
+            <p>Migration of Oracle database workloads from on-premises infrastructure to Oracle Cloud Infrastructure &mdash; assessment, sizing, storage planning, migration approach, RMAN and Data Pump movement, listener and TNS configuration, and post-migration validation.</p>
+            <div class="story-tags"><span>OCI Compute</span><span>OCI Database Services</span><span>Oracle 19c</span><span>RMAN</span><span>Data Pump</span><span>Object Storage</span><span>Block Volumes</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">OCI</span>
+            <h4>Oracle Data Guard Disaster Recovery</h4>
+            <p>Implemented and supported Oracle Data Guard standby environments in OCI for business-critical databases &mdash; standby creation, redo transport monitoring, switchover and failover readiness, and DR testing support.</p>
+            <div class="story-tags"><span>OCI</span><span>Oracle 19c</span><span>Data Guard</span><span>RMAN</span><span>TDE</span><span>OCI Networking</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">OCI</span>
+            <h4>Oracle GoldenGate Migration &amp; Replication</h4>
+            <p>Supported GoldenGate-based replication for low-downtime database migration, data synchronisation and reporting requirements between enterprise database environments.</p>
+            <div class="story-tags"><span>Oracle GoldenGate</span><span>Oracle RAC</span><span>Oracle 19c</span><span>OCI Compute</span><span>ASM</span><span>TCP/IP</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">OCI</span>
+            <h4>Oracle RAC &amp; Exadata Cloud Architecture</h4>
+            <p>Participated in architecture assessment for mission-critical Oracle RAC workloads &mdash; evaluating Exadata Cloud deployment, ASM storage, high availability, disaster recovery, network connectivity, capacity and migration requirements.</p>
+            <div class="story-tags"><span>OCI Exadata Database Service</span><span>Oracle RAC</span><span>ASM</span><span>Data Guard</span><span>GoldenGate</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">Azure</span>
+            <h4>Microsoft Sentinel &amp; Azure Arc Onboarding</h4>
+            <p>Onboarded Linux infrastructure into Azure Arc and Microsoft Sentinel &mdash; Azure Monitor Agent deployment, syslog collection, centralised logging and SIEM integration for Linux servers.</p>
+            <div class="story-tags"><span>Azure Arc</span><span>Microsoft Sentinel</span><span>Azure Monitor Agent</span><span>Log Analytics</span><span>RHEL</span><span>rsyslog</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">Azure</span>
+            <h4>Hybrid Infrastructure &amp; Disaster Recovery</h4>
+            <p>Supported hybrid infrastructure and DR solutions for workloads connected between on-premises environments and Azure &mdash; VM networking, backup, replication, private connectivity and recovery planning.</p>
+            <div class="story-tags"><span>Azure Virtual Machines</span><span>Azure Site Recovery</span><span>Azure Backup</span><span>VNets</span><span>NSGs</span><span>VPN Gateway</span><span>ExpressRoute</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">Azure</span>
+            <h4>Cloud Security &amp; Linux Compliance</h4>
+            <p>Managed Linux security and compliance activities for Azure-connected workloads &mdash; vulnerability remediation, OS patching, monitoring, security hardening and centralised security reporting.</p>
+            <div class="story-tags"><span>Defender for Cloud</span><span>Azure Update Manager</span><span>Azure Monitor</span><span>Azure Arc</span><span>RHEL</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">AWS</span>
+            <h4>Linux &amp; Oracle Workload Migration</h4>
+            <p>Participated in migration and deployment of Linux and Oracle workloads on AWS &mdash; EC2 sizing, EBS storage planning, VPC networking, security group configuration, database connectivity and application validation.</p>
+            <div class="story-tags"><span>AWS EC2</span><span>EBS</span><span>S3</span><span>VPC</span><span>Security Groups</span><span>RHEL</span><span>Oracle Database</span></div>
+          </div>
+          <div class="story-project">
+            <span class="story-project-cloud">AWS</span>
+            <h4>Backup, Monitoring &amp; Disaster Recovery</h4>
+            <p>Implemented and supported backup, monitoring and recovery controls for AWS-hosted workloads &mdash; backup policies, infrastructure alerting, audit logging and DR planning.</p>
+            <div class="story-tags"><span>AWS Backup</span><span>CloudWatch</span><span>CloudTrail</span><span>S3</span><span>EC2</span><span>Elastic Disaster Recovery</span></div>
+          </div>
+        </div>
+
+        <div class="story-highlight">
+          <span class="story-highlight-label">Key learning</span>
+          <p>This phase helped me move from traditional infrastructure operations into hybrid and cloud infrastructure delivery. It allowed me to apply my Oracle, Linux, DR, monitoring and automation experience on modern cloud platforms, while continuing to support enterprise workloads with high availability, security and operational stability.</p>
+        </div>
+
+        <div class="story-result">
+          <div class="story-result-icon">&#9729;&#65039;</div>
+          <div class="story-result-text">
+            <strong>The same architecture principles, on new ground.</strong>
+            <span>Oracle DBA &rarr; Linux/RHEL &rarr; NOC and VMware &rarr; multi-customer infrastructure &rarr; cloud and hybrid architecture.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="story-wrap" style="margin-top:80px;">
+
+      <!-- LEFT: meta -->
+      <div class="story-left reveal reveal-delay-1">
+        <span class="story-kicker">AI Agents &middot; Kubernetes &middot; OpenShift &middot; MinIO</span>
+        <div class="story-date-badge">&#128197; 2026 &mdash; Current</div>
+        <div class="story-meta-block">
+          <h4>Project Stats</h4>
+          <div class="story-stat">
+            <div class="story-stat-num">2</div>
+            <div class="story-stat-label">AI agents built for enterprise use cases</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">CVE</div>
+            <div class="story-stat-label">Findings converted into remediation scripts</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">1</div>
+            <div class="story-stat-label">Largest project of my career to date</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">RFP</div>
+            <div class="story-stat-label">To bidding &mdash; full solution lifecycle</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num">S3</div>
+            <div class="story-stat-label">MinIO object storage for AI workloads</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: narrative -->
+      <div class="story-right reveal reveal-delay-2">
+        <h3 class="story-title">
+          Moving into AI, Automation, Kubernetes<br>and <em>Enterprise OpenShift Solutions</em>
+        </h3>
+
+        <div class="story-body">
+          <p>2026 became one of the most interesting and transformational phases of my career. My journey expanded beyond traditional infrastructure, databases, Linux, monitoring and cloud into <strong>AI-driven automation, Kubernetes troubleshooting, OpenShift and enterprise AI platform solutioning</strong>.</p>
+          <p>One of the key areas I worked on was building <strong>AI agents for practical enterprise use cases</strong>. This included AI-based HR profile screening, where CVs could be reviewed and assessed far more efficiently, and vulnerability remediation assistance, where CVE finding reports could be analysed and converted into actionable remediation scripts. This connected infrastructure operations with AI-driven automation and showed how repetitive technical work could be accelerated using intelligent systems.</p>
+          <p>My work also extended into <strong>Kubernetes troubleshooting</strong> &mdash; container platform issues, application deployment challenges, cluster-level analysis and infrastructure dependencies. This later expanded into a full <strong>OpenShift project</strong>, where I contributed to an enterprise AI solution built on top of the OpenShift layer.</p>
+          <p>This became one of the most significant and valuable projects in my career, both technically and commercially. It gave me hands-on exposure to OpenShift architecture, disconnected and restricted-network deployment planning, image mirroring, and building an <strong>oc-mirror environment</strong> for enterprise platform readiness.</p>
+        </div>
+
+        <div class="story-highlight">
+          <span class="story-highlight-label">Key learning</span>
+          <p>What made this phase special was that my contribution was not limited to technical implementation alone. I participated in the complete solution lifecycle &mdash; requirement understanding, solution design, RFP support, bidding inputs, architecture discussions and implementation planning.</p>
+        </div>
+
+        <div class="story-body">
+          <p>Alongside OpenShift, I also worked on <strong>MinIO-based object storage solutions</strong>, which deepened my understanding of S3-compatible storage, data platform requirements and storage design for modern application and AI workloads.</p>
+          <p>This phase marked my transition from infrastructure operations into <strong>AI-enabled enterprise platform engineering</strong>, combining my experience in Oracle, Linux, cloud, automation, Kubernetes, OpenShift, storage and managed services into a broader solution-oriented role.</p>
+        </div>
+
+        <div class="story-note">
+          <span class="story-note-label">Personal Note</span>
+          <p>The biggest learning from this journey is that modern infrastructure is no longer only about servers, databases or operating systems. It is about building intelligent, automated, scalable platforms that can support business, data and AI requirements together.</p>
+        </div>
+
+        <div class="story-result">
+          <div class="story-result-icon">&#129504;</div>
+          <div class="story-result-text">
+            <strong>From keeping platforms running to designing intelligent ones.</strong>
+            <span>Oracle DBA &rarr; Linux/RHEL &rarr; NOC and VMware &rarr; multi-customer infrastructure &rarr; cloud &rarr; AI, Kubernetes, OpenShift and enterprise platform solutions.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
 
