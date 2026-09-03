@@ -682,6 +682,50 @@ footer{background:var(--void);}
 @media(prefers-reduced-motion:reduce){.drift{animation:none;}}
 
 
+/* ================= MOBILE PASS ================= */
+@media(max-width:900px){
+  /* nav: scrollable link row instead of hiding it */
+  .nav-inner{gap:14px;height:60px;}
+  .brand{font-size:13px;flex:none;}
+  .nav-links{display:flex;overflow-x:auto;gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+             -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{padding:8px 9px;font-size:10px;letter-spacing:.1em;white-space:nowrap;}
+
+  /* hero */
+  .hero{padding-top:60px;}
+  .hero-name{font-size:clamp(50px,17vw,92px);}
+  .hero-desc{font-size:14px;}
+  .hero-grid-lines{-webkit-mask-image:none;mask-image:none;padding:12px 0;}
+  .hero-track span{font-size:11px;padding:0 18px;}
+  .hero-track span::after{margin-left:18px;}
+
+  /* titles: smaller, and the bracket phrase may wrap */
+  .section-title{font-size:clamp(22px,6.4vw,30px);line-height:1.12;}
+  .section-title b,.story-title em{white-space:normal;}
+  .story-title{font-size:clamp(20px,5.6vw,26px);}
+  .section-header{margin-bottom:36px;}
+  section{padding:64px 0;}
+
+  /* wireframe: quiet, no edge mask on narrow screens */
+  main::before{opacity:.07;-webkit-mask-image:none;mask-image:none;}
+
+  /* about */
+  .profile-card{max-width:260px;}
+  .about-text{font-size:15px;}
+
+  /* cards: tighter offset outline */
+  .skill-block::after,.project-card::after,.cert-group::after,.edu-card::after,
+  .story-project::after,.profile-card::after,.story-note::after{transform:translate(5px,5px);}
+  .skill-block,.project-card,.cert-group,.edu-card{padding:24px 20px;}
+}
+@media(max-width:420px){
+  .hero-name{font-size:clamp(44px,16vw,64px);}
+  .stat-num{font-size:30px;}
+  .stat{padding:16px 20px;}
+  .section-title{font-size:22px;}
+}
+
 </style>
 </head>
 <body>
